@@ -1,5 +1,6 @@
 import os
 import logging
+from flask_cors import CORS
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_jwt_extended import JWTManager
@@ -59,6 +60,7 @@ def create_app():
     db.init_app(app)
     jwt.init_app(app)
     register_jwt_callbacks(jwt)
+    CORS(app)
 
     # 3. Pastikan model User terdaftar sebelum db.create_all() berjalan
     from app.models.user_model import User
